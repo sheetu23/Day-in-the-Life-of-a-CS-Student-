@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Day in the Life — CS Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --ink:    #141414;
+  --paper:  #faf9f6;
+  --yellow: #ffe033;
+  --yellow2:#ffd000;
+  --blue-bg:#ddeeff;
+  --peach-bg:#fde8d4;
+  --night-bg:#1e1b3a;
+  --night-text:#e8e4ff;
+  --green:  #1dba6e;
+  --red:    #e63946;
+  --border: #141414;
+  --radius: 12px;
+  --font-display: 'Caveat', cursive;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero{
+  background: var(--ink);
+  color: #fff;
+  padding: 4rem 2rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 39px,
+    rgba(255,255,255,0.04) 39px,
+    rgba(255,255,255,0.04) 40px
+  );
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 1rem;
+}
+
+.hero h1{
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 .highlight{
+  color: var(--yellow);
+  display: inline-block;
+  position: relative;
+}
+
+.hero-sub{
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* ── MOOD BUTTON (floating) ── */
+.mood-wrap{
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 0;
+  position: relative;
+  z-index: 10;
+}
+
+.mood-btn{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.6rem 2.2rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 0.01em;
+}
+
+.mood-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.mood-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
+
+/* ── SECTION WRAPPER ── */
+.day-section{
+  position: relative;
+  padding: 4rem 2rem;
+}
+
+.day-section.morning { background: var(--blue-bg); }
+.day-section.afternoon{ background: var(--peach-bg); }
+.day-section.night   { background: var(--night-bg); color: var(--night-text); }
+
+.inner{
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── TIME STICKER ── */
+.time-sticker{
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 2px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1.5deg);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.night .time-sticker{
+  background: #7c6af0;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 3px 3px 0 rgba(255,255,255,0.3);
+}
+
+/* ── SECTION TITLE ── */
+.section-title{
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.night .section-title{color: var(--night-text);}
+
+/* ── LAYOUT: image + text ── */
+.section-layout{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.section-layout.flip{ direction: rtl; }
+.section-layout.flip > *{ direction: ltr; }
+
+@media(max-width:640px){
+  .section-layout,.section-layout.flip{ grid-template-columns:1fr; direction:ltr; }
+}
+
+/* ── IMAGE FRAME ── */
+.img-frame{
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--ink);
+  position: relative;
+  aspect-ratio: 4/3;
+  background: #c8d8e8;
+}
+
+.night .img-frame{border-color:#fff;box-shadow:6px 6px 0 rgba(255,255,255,0.2);}
+
+.img-frame img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition: transform 0.4s ease;
+}
+
+.img-frame:hover img{transform:scale(1.04);}
+
+.img-caption{
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+  opacity: 0.55;
+}
+
+/* ── NARRATIVE TEXT ── */
+.narrative p{
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.night .narrative p{color: var(--night-text);}
+
+.narrative p:last-of-type{margin-bottom:1.5rem;}
+
+.narrative strong{
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+.night .narrative strong{background:#7c6af0;color:#fff;}
+
+/* ── SECTION BUTTON ── */
+.sec-btn{
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 0.5rem 1.6rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-decoration: none;
+}
+
+.sec-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+.sec-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
+
+.morning  .sec-btn{background:#b3d4f5;border-color:var(--ink);}
+.afternoon .sec-btn{background:#f9c784;border-color:var(--ink);}
+.night    .sec-btn{background:#7c6af0;color:#fff;border-color:#fff;box-shadow:4px 4px 0 rgba(255,255,255,0.3);}
+.night    .sec-btn:hover{box-shadow:6px 6px 0 rgba(255,255,255,0.3);}
+
+/* ── DIVIDER ── */
+.squiggle{
+  text-align:center;
+  font-size:1.5rem;
+  padding:1rem 0;
+  opacity:0.3;
+  letter-spacing:0.3em;
+}
+
+/* ── CODE BLOCK snippet ── */
+.code-snip{
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: rgba(0,0,0,0.06);
+  border-left: 3px solid var(--yellow2);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  line-height: 1.6;
+  color: #333;
+  overflow-x: auto;
+}
+
+.night .code-snip{background:rgba(255,255,255,0.06);color:#c8bfff;border-left-color:#7c6af0;}
+
+.code-snip .kw{color:#7c6af0;font-weight:600;}
+.night .code-snip .kw{color:#c8bfff;}
+.code-snip .str{color:#1dba6e;}
+.code-snip .cm{color:#999;font-style:italic;}
+
+/* ── FOOTER ── */
+footer{
+  background: var(--ink);
+  color: rgba(255,255,255,0.4);
+  text-align:center;
+  padding:2rem;
+  font-family: var(--font-mono);
+  font-size:0.72rem;
+  letter-spacing:0.06em;
+}
+
+footer span{color:var(--yellow);}
+
+/* ── Scroll reveal ── */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <p class="hero-eyebrow">📖 chapter 1 — a true story</p>
+  <h1>A Day in the Life of a<br><span class="highlight">CS Student</span></h1>
+  <p class="hero-sub">// sleep.exe has stopped working · bugs: uncountable · coffee: critical</p>
+</section>
+
+<!-- ── MOOD BUTTON ── -->
+<div class="mood-wrap">
+  <button class="mood-btn" onclick="checkMood()">🧠 What's my mood right now?</button>
+</div>
+
+<!-- ════════════════════════════ MORNING ════════════════════════════ -->
+<section class="day-section morning">
+  <div class="inner">
+    <div class="time-sticker">⏰ 7:45 AM</div>
+    <h2 class="section-title reveal">Morning Classes &amp; the Ritual of Survival</h2>
+    <div class="section-layout reveal">
+
+      <div class="img-col">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80" alt="Students in a lecture hall with laptops open" />
+        </div>
+        <p class="img-caption">📍 lecture hall b — row 3, aisle seat (escape route secured)</p>
+      </div>
+
+      <div class="narrative">
+        <p>The alarm goes off at <strong>7:45 AM</strong>. You hit snooze exactly twice — a carefully calibrated system — then bolt upright realising your 8 AM Data Structures lecture started 3 minutes ago.</p>
+        <p>You arrive with wet hair and a half-eaten granola bar, slide into the back row, and open your laptop. There are <strong>47 unread messages</strong> in the group chat about last night's assignment. You contributed zero of them.</p>
+        <p>The professor writes a recursive function on the board. You understand it immediately. Then you don't. Then you do again. This happens four more times before the slide changes.</p>
+        <div class="code-snip">
+<span class="cm">// your brain at 8:14 AM</span>
+<span class="kw">function</span> understandLecture(coffee) {
+  <span class="kw">if</span> (coffee === <span class="str">0</span>) <span class="kw">return</span> <span class="str">"please send help"</span>;
+  <span class="kw">return</span> understandLecture(coffee - <span class="str">1</span>);
+}</div>
+        <button class="sec-btn" onclick="alert('You survived morning classes! Barely. The granola bar helped more than the lecture.')">Did I survive? →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="squiggle">· · · · · · · · · ·</div>
+
+<!-- ════════════════════════════ AFTERNOON ════════════════════════════ -->
+<section class="day-section afternoon">
+  <div class="inner">
+    <div class="time-sticker">☕ 1:30 PM</div>
+    <h2 class="section-title reveal">Afternoon: Lab Sessions &amp; the Debugging Spiral</h2>
+    <div class="section-layout flip reveal">
+
+      <div class="img-col">
+        <div class="img-frame">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=700&q=80" alt="Student coding at a desk with multiple screens" />
+        </div>
+        <p class="img-caption">📍 computer lab — where time goes to die (productively)</p>
+      </div>
+
+      <div class="narrative">
+        <p>After a lunch that was mostly <strong>90% anxiety</strong> about the 3 PM lab submission, you roll into the computer lab and open VS Code. Your code from last night stares back at you like a disappointed parent.</p>
+        <p>You spend <strong>40 minutes</strong> on a bug. The fix is a missing semicolon. You tell no one. You swear to take this secret to your grave.</p>
+        <p>By 4 PM, you're in a full debugging spiral — three Stack Overflow tabs, a YouTube tutorial from 2016, and a prayer to Linus Torvalds. Somehow, impossibly, it compiles. You feel like a god. Then the TA says there's a second part to the assignment.</p>
+        <div class="code-snip">
+<span class="cm">// actual commit message, 3:58 PM</span>
+git commit -m <span class="str">"it works don't touch it"</span>
+git push origin <span class="str">"please-just-work"</span></div>
+        <button class="sec-btn" onclick="alert('Lab submitted at 4:59:58 PM. Deadline was 5 PM. You are a professional.')">Check submission time →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="squiggle">· · · · · · · · · ·</div>
+
+<!-- ════════════════════════════ EVENING ════════════════════════════ -->
+<section class="day-section" style="background:#eaf3e0;">
+  <div class="inner">
+    <div class="time-sticker" style="transform:rotate(1deg);">🍕 6:30 PM</div>
+    <h2 class="section-title reveal">Evening: The "Productive Break" That Lasted 3 Hours</h2>
+    <div class="section-layout reveal">
+
+      <div class="img-col">
+        <div class="img-frame" style="background:#c5ddb0;">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&q=80" alt="Friends eating pizza and laughing at a table" />
+        </div>
+        <p class="img-caption">📍 dorm common room — the trap. beautiful, delicious trap.</p>
+      </div>
+
+      <div class="narrative">
+        <p>You tell yourself: <strong>"Just 20 minutes"</strong> of downtime after lab. You'll eat something, maybe watch one YouTube video, then get straight back to the Operating Systems assignment.</p>
+        <p>It is now <strong>9:47 PM</strong>. You've watched a 45-minute documentary about the history of fonts, ordered pizza with four people you barely know, and somehow started a <strong>heated debate</strong> about whether tabs or spaces are a personality flaw.</p>
+        <p>The OS assignment has 6 questions. You've read the title. Progress!</p>
+        <button class="sec-btn" style="background:#a8d48a;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink);" onclick="alert('The pizza was worth it. The assignment is... a future-you problem. Future you is so lucky.')">Was it worth it? →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="squiggle">· · · · · · · · · ·</div>
+
+<!-- ════════════════════════════ NIGHT ════════════════════════════ -->
+<section class="day-section night">
+  <div class="inner">
+    <div class="time-sticker">🌙 11:59 PM</div>
+    <h2 class="section-title reveal">Studying at Night: The Final Boss</h2>
+    <div class="section-layout flip reveal">
+
+      <div class="img-col">
+        <div class="img-frame" style="background:#2d2060;">
+          <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=700&q=80" alt="Person studying late at night with lamp on" />
+        </div>
+        <p class="img-caption">📍 your desk, 11:59 PM — one with the darkness now</p>
+      </div>
+
+      <div class="narrative">
+        <p>The dorm is quiet. The world is asleep. You are <strong>awake, caffeinated, and slightly unhinged</strong> — which is, as any CS student knows, the optimal state for actual productivity.</p>
+        <p>Something magical happens after midnight. The ideas flow. The concepts click. You write <strong>200 lines of clean, commented code</strong> and genuinely understand Operating Systems for the first time.</p>
+        <p>You save your work, close the laptop, and feel that rare, warm satisfaction of a day that actually amounted to something. Tomorrow you have a <strong>9 AM quiz</strong> you completely forgot about. But right now? Right now you are unstoppable.</p>
+        <div class="code-snip">
+<span class="cm">// final commit, 2:31 AM</span>
+git commit -m <span class="str">"peak performance unlocked"</span>
+<span class="cm">// TODO: sleep</span></div>
+        <button class="sec-btn" onclick="alert('You did it. Not gracefully. Not efficiently. But you DID it. Sleep now. The bugs can wait.')">Close the laptop →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  built with <span>♥</span>, caffeine, and Stack Overflow &nbsp;·&nbsp; <span>©</span> a very tired CS student
+</footer>
+
+<script>
+// ── Mood checker ──
+const moods = [
+  "😴 Running on 4 hours of sleep and the audacity.",
+  "☕ 73% coffee, 27% imposter syndrome. Perfectly balanced.",
+  "😤 Debugging mode: ON. Emotions: OFF. Semicolons: missing.",
+  "🤯 Just realised the assignment is worth 40% of my grade. This is fine.",
+  "😂 Somehow more confident than I should be given the circumstances.",
+  "🧠 Brain: 'We could learn something new!' Also brain: *opens YouTube*",
+  "😩 Sending vibes to my past self who thought 5 courses was a good idea.",
+  "🚀 Compilation successful. I am a GENIUS. (It was a typo fix.)",
+  "🎯 Currently in the zone. Please do not make eye contact or offer snacks.",
+  "💀 It is 2 AM. I have transcended hunger. I am one with the compiler.",
+  "🤷 My code doesn't work and I don't know why. Also it works and I don't know why.",
+  "📚 Currently studying. (Staring at the textbook counts, right?)",
+];
+
+function checkMood() {
+  const msg = moods[Math.floor(Math.random() * moods.length)];
+  alert("Current mood:\n\n" + msg);
+}
+
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
